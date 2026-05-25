@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Universal Khata</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="container">
+        <header>
+            <h1>Universal Khata</h1>
+        </header>
+
+        <div class="balance-card">
+            <h2>Net Balance</h2>
+            <div id="netBalance" class="balance-amount">0.00</div>
+            <small>Positive = You Receive | Negative = You Give</small>
+        </div>
+
+        <div class="form-card">
+            <form id="khataForm">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="partyName">Party / Person Name</label>
+                        <input type="text" id="partyName" required placeholder="e.g. John Doe">
+                    </div>
+                    <div class="form-group">
+                        <label for="amount">Amount</label>
+                        <input type="number" id="amount" required min="0.01" step="0.01" placeholder="0.00">
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="entryType">Transaction Type</label>
+                        <select id="entryType" required>
+                            <option value="take">Take / Jama (+)</option>
+                            <option value="give">Give / Udhar (-)</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="date">Date</label>
+                        <input type="date" id="date" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="note">Note / Description</label>
+                    <input type="text" id="note" placeholder="Optional details">
+                </div>
+
+                <button type="submit">Add Entry</button>
+            </form>
+        </div>
+
+        <div class="table-card">
+            <h2>Transaction History</h2>
+            <div class="table-responsive">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Date</th>
+                            <th>Party</th>
+                            <th>Note</th>
+                            <th>Type</th>
+                            <th>Amount</th>
+                        </tr>
+                    </thead>
+                    <tbody id="entriesTableBody">
+                        </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

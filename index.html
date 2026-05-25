@@ -4,6 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Universal Khata</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=IBM+Plex+Mono:wght@400;600&family=Lato:wght@400;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -11,12 +13,29 @@
     <div class="container">
         <header>
             <h1>Universal Khata</h1>
+            <p class="tagline">Your Personal Ledger</p>
         </header>
 
         <div class="balance-card">
             <h2>Net Balance</h2>
-            <div id="netBalance" class="balance-amount">0.00</div>
-            <small>Positive = You Receive | Negative = You Give</small>
+            <div id="netBalance" class="balance-amount">₹0.00</div>
+            <small>Positive = You Receive &nbsp;|&nbsp; Negative = You Give</small>
+
+            <!-- FEATURE 3: Analytics Progress Bar -->
+            <div class="analytics-section">
+                <div class="analytics-labels">
+                    <span class="label-give">⬇ Give / Udhar</span>
+                    <span class="label-take">Take / Jama ⬆</span>
+                </div>
+                <div class="analytics-bar-track">
+                    <div id="giveBar" class="analytics-bar give-bar" style="width: 50%"></div>
+                    <div id="takeBar" class="analytics-bar take-bar" style="width: 50%"></div>
+                </div>
+                <div class="analytics-values">
+                    <span id="totalGive" class="negative">₹0.00</span>
+                    <span id="totalTake" class="positive">₹0.00</span>
+                </div>
+            </div>
         </div>
 
         <div class="form-card">
@@ -24,10 +43,10 @@
                 <div class="form-row">
                     <div class="form-group">
                         <label for="partyName">Party / Person Name</label>
-                        <input type="text" id="partyName" required placeholder="e.g. John Doe">
+                        <input type="text" id="partyName" required placeholder="e.g. Ramesh Bhai">
                     </div>
                     <div class="form-group">
-                        <label for="amount">Amount</label>
+                        <label for="amount">Amount (₹)</label>
                         <input type="number" id="amount" required min="0.01" step="0.01" placeholder="0.00">
                     </div>
                 </div>
@@ -37,7 +56,7 @@
                         <label for="entryType">Transaction Type</label>
                         <select id="entryType" required>
                             <option value="take">Take / Jama (+)</option>
-                            <option value="give">Give / Udhar (-)</option>
+                            <option value="give">Give / Udhar (−)</option>
                         </select>
                     </div>
                     <div class="form-group">
@@ -51,12 +70,20 @@
                     <input type="text" id="note" placeholder="Optional details">
                 </div>
 
-                <button type="submit">Add Entry</button>
+                <button type="submit">+ Add Entry</button>
             </form>
         </div>
 
         <div class="table-card">
-            <h2>Transaction History</h2>
+            <!-- FEATURE 1 (search input) + FEATURE 2 (export button) live here -->
+            <div class="table-header-row">
+                <h2>Transaction History</h2>
+                <div class="table-actions">
+                    <input type="text" id="searchInput" placeholder="🔍 Search party or note..." oninput="filterRows(this.value)">
+                    <button type="button" class="export-btn" onclick="exportCSV()">⬇ Export CSV</button>
+                </div>
+            </div>
+
             <div class="table-responsive">
                 <table>
                     <thead>
@@ -66,11 +93,12 @@
                             <th>Note</th>
                             <th>Type</th>
                             <th>Amount</th>
+                            <th></th>
                         </tr>
                     </thead>
-                    <tbody id="entriesTableBody">
-                        </tbody>
+                    <tbody id="entriesTableBody"></tbody>
                 </table>
+                <div id="emptyState" class="empty-state" style="display:none;">No entries yet. Add your first transaction above.</div>
             </div>
         </div>
     </div>
